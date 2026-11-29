@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>运行链条 · 思维导图</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">◇</div>
+      <div class="brand-text">
+        <h1>运行链条 · 思维导图</h1>
+        <p class="subtitle" id="subtitle">正在读取本地数据…</p>
+      </div>
+    </div>
+    <div class="stats" id="stats" aria-label="统计"></div>
+    <div class="actions">
+      <label class="search" for="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="搜索会话、工具、工单…（/）" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="btn-refresh" class="icon-btn" type="button" title="立即刷新" aria-label="立即刷新">↻</button>
+      <button id="btn-fit" class="icon-btn" type="button" title="适应窗口（0）" aria-label="适应窗口">⤢</button>
+      <button id="btn-expand" class="icon-btn" type="button" title="展开到下一层" aria-label="展开到下一层">＋</button>
+      <button id="btn-collapse" class="icon-btn" type="button" title="全部收起" aria-label="全部收起">－</button>
+      <button id="btn-theme" class="icon-btn" type="button" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+      <label class="live" for="auto"><input id="auto" type="checkbox" checked><span>自动刷新</span></label>
+    </div>
+  </header>
+
+  <nav class="filterbar" id="filters" aria-label="分支过滤">
+    <button class="chip is-active" type="button" data-filter="all">全部</button>
+    <button class="chip" type="button" data-filter="runs">运行链条</button>
+    <button class="chip" type="button" data-filter="workflow">工作流</button>
+    <span class="hint">拖拽平移 · 滚轮缩放 · 点击节点展开或收起 · 双击节点定位</span>
+  </nav>
+
+  <main id="stage" aria-label="思维导图画布">
+    <div id="world">
+      <svg id="links" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+      <div id="nodes"></div>
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <p id="empty-title">没有可显示的数据</p>
+      <p class="empty-detail" id="empty-detail"></p>
+      <button id="empty-retry" class="text-btn" type="button">重试</button>
+    </div>
+
+    <aside class="details" id="details" hidden aria-label="节点详情">
+      <button id="details-close" class="details-close" type="button" title="关闭详情" aria-label="关闭详情">✕</button>
+      <p class="details-kind" id="details-kind"></p>
+      <h2 id="details-title"></h2>
+      <div class="details-badges" id="details-badges"></div>
+      <div class="details-body" id="details-body"></div>
+      <a id="details-link" class="details-link" target="_blank" rel="noreferrer noopener" hidden></a>
+      <div class="details-actions">
+        <button id="details-focus" class="text-btn" type="button">定位到节点</button>
+        <button id="details-toggle" class="text-btn" type="button">展开 / 收起</button>
+      </div>
+    </aside>
+
+    <div class="zoom" role="group" aria-label="缩放">
+      <button id="zoom-in" type="button" aria-label="放大">＋</button>
+      <button id="zoom-out" type="button" aria-label="缩小">－</button>
+      <span id="zoom-label">100%</span>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

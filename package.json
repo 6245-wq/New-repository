@@ -1,0 +1,42 @@
+{
+  "name": "dsh-run-chain-mindmap",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin that renders this agent's run chains (turns, steps, tool calls) and your ticket → change → PR → merge workflow as an interactive web mind map.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "mindmap",
+    "session",
+    "workflow"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "web",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "preview": "node scripts/preview.mjs --demo --out preview/index.html",
+    "preview:live": "node scripts/preview.mjs --live --out preview/live.html"
+  }
+}
